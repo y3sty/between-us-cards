@@ -1,6 +1,6 @@
 import {QUESTIONS} from './questions.js';
 import {COPY} from './i18n.js';
-import {dealCard,moveCard,shuffleMotion,languageMotion,showMotion,initializeMotion} from './motion.js';
+import {dealCard,moveCard,shuffleMotion,languageMotion,showMotion,initializeMotion} from './motion.js?v=2-motion';
 import {createSession,currentQuestion,advance,reshuffleRemaining,loadSession,saveSession,loadLanguage,saveLanguage} from './engine.js';
 const $=id=>document.getElementById(id);
 let session=loadSession(),language=loadLanguage(),view='setup',lastAdvance=-Infinity,feedbackCode=null;
