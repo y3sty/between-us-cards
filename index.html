@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#191817">
+<meta name="description" content="Между нами – оригинальная двуязычная своя колода вопросов для друзей. Mezi námi – hra s otázkami pro přátele.">
+<title>Между нами · карточная игра</title>
+<link rel="stylesheet" href="./styles.css">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+</head>
+<body>
+<header class="masthead">
+ <button class="brand" id="home-brand" type="button" aria-label="Между нами — начало"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><span id="brand-name">между <strong>нами.</strong></span></button>
+ <div class="language-switch" role="group" aria-label="Язык / Jazyk">
+   <button id="lang-ru" type="button" lang="ru" aria-pressed="true" aria-label="Русский">RU</button>
+   <button id="lang-cs" type="button" lang="cs" aria-pressed="false" aria-label="Čeština">CZ</button>
+ </div>
+</header>
+<main id="app">
+ <section id="setup" class="setup view" aria-labelledby="setup-title">
+  <div class="intro">
+   <p class="eyebrow" data-i18n="eyebrow">01 / РАЗГОВОР</p>
+   <h1 id="setup-title"><span data-i18n="hero1">Ближе,</span><br><em data-i18n="hero2">чем кажется.</em></h1>
+   <p class="lead" data-i18n="lead">Один вопрос. Один честный ответ. Иногда — совершенно новый разговор.</p>
+   <div class="intro-actions">
+     <p class="setup-notice" id="resume-notice" hidden></p>
+     <button id="resume" class="primary resume" hidden><span data-i18n="resume">Продолжить игру</span><span aria-hidden="true">→</span></button>
+     <button id="start" class="primary"><span data-i18n="start">Начать игру</span><span aria-hidden="true">→</span></button>
+     <p class="privacy" data-i18n="privacy">Без регистрации. Ответы не записываются.</p>
+   </div>
+  </div>
+  <div class="cover" aria-hidden="true">
+   <div class="cover-back back-one"></div><div class="cover-back back-two"></div>
+   <div class="cover-card">
+     <div class="cover-top"><span data-i18n="mix">ОДНА КОЛОДА</span><span>✦</span></div>
+     <div class="cover-center"><strong id="deck-size">—</strong><span data-i18n="questions">вопросов.</span></div>
+     <p data-i18n="coverCopy">От смешного до настоящего — всё вперемешку.</p>
+     <div class="cover-bottom"><span data-i18n="onePhone">ОДИН ТЕЛЕФОН</span><span>RU / CZ</span></div>
+   </div>
+  </div>
+ </section>
+ <section id="game" class="game view" aria-labelledby="game-title" hidden>
+  <div class="game-head">
+   <button class="plain" id="settings" data-i18n="back">← Начало</button>
+   <div class="counter"><span id="counter"></span><span class="subtle" id="counts"></span></div>
+   <button class="plain" id="shuffle" aria-label="Перемешать оставшиеся карты"><span aria-hidden="true">⤨</span> <span data-i18n="shuffle">Перемешать</span></button>
+  </div>
+  <div class="progress-track" role="progressbar" id="progress-track" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Прогресс колоды"><div id="progress-bar"></div></div>
+  <div class="card-wrap">
+   <article id="card" class="card" data-tone="warm" aria-live="polite">
+    <div class="card-top"><span id="card-label" class="card-label" data-i18n="question">ВОПРОС</span><span class="card-symbol" aria-hidden="true">✦</span></div>
+    <div class="card-body"><div class="quote-mark" aria-hidden="true">“</div><h1 id="game-title" tabindex="-1"></h1></div>
+    <div class="card-bottom"><span data-i18n="brandCaps">МЕЖДУ НАМИ</span><span id="card-index"></span></div>
+   </article>
+   <p id="game-help" class="game-help" data-i18n="gameHelp">Каждый может ответить. Пропустить вопрос можно без объяснений.</p>
+  </div>
+  <div class="actions">
+   <button id="skip" class="secondary"><span data-i18n="skip">Пропустить</span><span aria-hidden="true">↷</span></button>
+   <button id="next" class="primary"><span data-i18n="next">Следующий вопрос</span><span aria-hidden="true">→</span></button>
+  </div>
+  <p id="game-feedback" class="game-feedback" role="status"></p>
+ </section>
+ <section id="finished" class="finished view" aria-labelledby="finished-title" hidden>
+  <p class="eyebrow" data-i18n="finishedEyebrow">КОЛОДА ПРОЙДЕНА</p><div class="finish-mark" aria-hidden="true">✦</div>
+  <h1 id="finished-title"><span data-i18n="finished1">Спасибо,</span><br><em data-i18n="finished2">что поговорили.</em></h1>
+  <p id="finished-count" class="lead"></p>
+  <p class="subtle" data-i18n="finishNotice">Не количество ответов делает встречу важной.</p>
+  <div class="finish-actions"><button id="again" class="primary"><span data-i18n="again">Сыграть снова</span><span aria-hidden="true">→</span></button><button id="choose" class="secondary" data-i18n="home">На главную</button></div>
+ </section>
+</main>
+<footer><span data-i18n="footer">МЕЖДУ НАМИ · ОРИГИНАЛЬНАЯ ИГРА</span><button id="how" class="plain" data-i18n="how">Как играть</button></footer>
+<dialog id="rules-dialog" aria-labelledby="rules-title">
+ <div class="dialog-head"><h2 id="rules-title" data-i18n="rulesTitle">Несколько правил.</h2><button class="close" type="button" aria-label="Закрыть" data-close>×</button></div>
+ <ol><li data-i18n="rule1">Соберитесь там, где всем удобно. Один человек зачитывает карту; телефон можно передавать по кругу.</li><li data-i18n="rule2">Отвечайте по очереди или тот, кто захочет; слушайте без перебивания и оценки.</li><li data-i18n="rule3">Любой вопрос можно пропустить. Никаких объяснений, баллов и штрафов.</li><li data-i18n="rule4">Не пересказывайте чужие ответы без разрешения. Сделайте паузу в любой момент.</li></ol>
+ <button class="primary" data-close data-i18n="understood">Понятно</button>
+</dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title">
+ <div class="dialog-head"><h2 id="reset-title" data-i18n="resetTitle">Начать заново?</h2><button class="close" type="button" aria-label="Закрыть" data-close>×</button></div>
+ <p data-i18n="resetCopy">Текущий раунд завершится. В новой колоде вопросы могут повториться.</p>
+ <div class="dialog-actions"><button class="secondary" data-close data-i18n="cancel">Отмена</button><button id="confirm-reset" class="primary" data-i18n="newRound">Начать новый раунд</button></div>
+</dialog>
+<noscript><p class="noscript">Для карточной игры включите JavaScript. / Pro hru zapněte JavaScript.</p></noscript>
+<script type="module" src="./game.js"></script>
+</body>
+</html>
