@@ -7,6 +7,7 @@
 <meta name="description" content="Между нами – оригинальная двуязычная своя колода вопросов для друзей. Mezi námi – hra s otázkami pro přátele.">
 <title>Между нами · карточная игра</title>
 <link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./motion.css">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 </head>
 <body>
@@ -48,11 +49,13 @@
   </div>
   <div class="progress-track" role="progressbar" id="progress-track" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Прогресс колоды"><div id="progress-bar"></div></div>
   <div class="card-wrap">
+   <div id="card-stage" class="card-stage">
    <article id="card" class="card" data-tone="warm" aria-live="polite">
     <div class="card-top"><span id="card-label" class="card-label" data-i18n="question">ВОПРОС</span><span class="card-symbol" aria-hidden="true">✦</span></div>
     <div class="card-body"><div class="quote-mark" aria-hidden="true">“</div><h1 id="game-title" tabindex="-1"></h1></div>
     <div class="card-bottom"><span data-i18n="brandCaps">МЕЖДУ НАМИ</span><span id="card-index"></span></div>
    </article>
+   </div>
    <p id="game-help" class="game-help" data-i18n="gameHelp">Каждый может ответить. Пропустить вопрос можно без объяснений.</p>
   </div>
   <div class="actions">
@@ -62,7 +65,7 @@
   <p id="game-feedback" class="game-feedback" role="status"></p>
  </section>
  <section id="finished" class="finished view" aria-labelledby="finished-title" hidden>
-  <p class="eyebrow" data-i18n="finishedEyebrow">КОЛОДА ПРОЙДЕНА</p><div class="finish-mark" aria-hidden="true">✦</div>
+  <p class="eyebrow" data-i18n="finishedEyebrow">КОЛОДА ПРОЙДЕНА</p><div class="finish-mark" aria-hidden="true">✦<span id="finish-sparks"></span></div>
   <h1 id="finished-title"><span data-i18n="finished1">Спасибо,</span><br><em data-i18n="finished2">что поговорили.</em></h1>
   <p id="finished-count" class="lead"></p>
   <p class="subtle" data-i18n="finishNotice">Не количество ответов делает встречу важной.</p>

@@ -1,0 +1,83 @@
+/* Short, interruptible motion; visual layers never own game state. */
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-snap:cubic-bezier(.22,.74,.28,1.08)}
+.masthead{animation:head-enter 480ms var(--ease-out) both}
+footer{animation:soft-enter 550ms 130ms var(--ease-out) both}
+.setup .eyebrow,.setup h1>span,.setup h1>em,.setup .lead,.setup .intro-actions{animation:soft-enter 560ms var(--ease-out) both}
+.setup h1>span,.setup h1>em{display:inline-block}
+.setup h1>span{animation-delay:55ms}.setup h1>em{animation-delay:105ms}.setup .lead{animation-delay:155ms}.intro-actions{animation-delay:205ms!important}
+.cover{perspective:1050px;--tilt-x:0deg;--tilt-y:0deg;animation:deck-enter 730ms 80ms var(--ease-out) both;transform-style:preserve-3d}
+.cover-card,.cover-back{transition:transform 300ms var(--ease-out);will-change:auto}
+.cover-card{transform:rotateX(var(--tilt-x)) rotateY(var(--tilt-y))}
+.cover-back.back-one{transform:rotate(-9deg) translateX(-8px) rotateY(calc(var(--tilt-y)*-.5));animation:fan-left 820ms 90ms var(--ease-out) backwards}
+.cover-back.back-two{transform:rotate(8deg) translateX(7px) rotateY(calc(var(--tilt-y)*-.5));animation:fan-right 820ms 140ms var(--ease-out) backwards}
+.cover-top>span:last-child,.card-symbol{display:inline-block}
+.cover-top>span:last-child{animation:symbol-in 780ms 300ms var(--ease-snap) both}
+.brand-mark i,.brand strong{transition:transform 260ms var(--ease-out)}
+.brand:active .brand-mark i{transform:rotate(-23deg) translateX(-1px)}
+.brand:active .brand-mark i+i{transform:rotate(22deg) translateX(1px)}
+button{transition:transform 140ms var(--ease-out),color 140ms,background-color 170ms,border-color 165ms,opacity 170ms}
+button:not(:disabled):active{transform:scale(.965)}
+.primary:active:not(:disabled),.secondary:active:not(:disabled){transform:translateY(2px) scale(.978)}
+.primary span:last-child:not(:first-child),.secondary span:last-child:not(:first-child){transition:transform 220ms var(--ease-out)}
+.primary:active span:last-child:not(:first-child){transform:translateX(5px)}
+#skip:active span:last-child{transform:rotate(-28deg)}
+@media(hover:hover) and (pointer:fine){.primary:hover:not(:disabled){transform:translateY(-2px)}.primary:hover span:last-child:not(:first-child){transform:translateX(3px)}.secondary:hover:not(:disabled){transform:translateY(-1px)}}
+.language-switch{position:relative;isolation:isolate}
+.language-switch::before{content:"";position:absolute;z-index:-1;width:45px;height:37px;top:4px;left:4px;background:var(--cream);border-radius:999px;transform:translateX(0);transition:transform 300ms var(--ease-snap);pointer-events:none}
+html[lang=cs] .language-switch::before{transform:translateX(48px)}
+.language-switch button[aria-pressed=true]{background:transparent}
+.language-switch button{position:relative;z-index:1}
+.language-hit{animation:lang-pulse 220ms var(--ease-out)}
+.language-reveal .intro h1,.language-reveal #game-title,.language-reveal .finished h1{animation:text-swap 270ms var(--ease-out) both}
+#progress-bar{transition:width 450ms var(--ease-out)}
+.counter{animation:soft-enter 430ms var(--ease-out) both}
+.card-stage{position:relative;perspective:1100px;isolation:isolate}
+.card-stage::before{content:"";position:absolute;inset:5px 7px -5px;transform:rotate(-.8deg);border-radius:var(--radius);background:#786352;opacity:.46;z-index:-1;pointer-events:none}
+.card-stage::after{content:"";position:absolute;inset:8px 11px -10px;transform:rotate(.7deg);border-radius:var(--radius);background:#857567;opacity:.36;z-index:-2;pointer-events:none}
+.card{transform-origin:50% 49%;backface-visibility:hidden}
+.card-deal{animation:deal-in 580ms var(--ease-snap) both}
+.card-next{animation:flip-in 365ms var(--ease-out) both}
+.card-skip{animation:skip-in 355ms var(--ease-out) both}
+.card-shuffle{animation:shuffle-card 380ms var(--ease-snap)}
+.card-exit{position:absolute!important;inset:0;min-height:0;pointer-events:none!important;z-index:3;user-select:none}
+.card-exit.exit-next{animation:flip-out 230ms var(--ease-out) forwards}
+.card-exit.exit-skip{animation:skip-out 260ms var(--ease-out) forwards}
+.card-deal .card-symbol,.card-next .card-symbol,.card-skip .card-symbol{animation:symbol-in 500ms var(--ease-snap) both}
+.card-deal .card-body{animation:soft-enter 500ms 100ms var(--ease-out) both}
+#shuffle span[aria-hidden]{display:inline-block;transform-origin:center}
+.shuffle-hit span[aria-hidden]{animation:shuffle-symbol 420ms var(--ease-snap)}
+.game-feedback:not(:empty){animation:soft-enter 250ms var(--ease-out) both}
+dialog[open]{animation:dialog-in 300ms var(--ease-snap) both}
+dialog[open]::backdrop{animation:backdrop-in 240ms ease-out both;backdrop-filter:none}
+.finish-mark{position:relative;display:grid;place-items:center;width:100px;height:100px;margin:0 auto 15px;border:1px solid #e8aa8760;border-radius:50%;font-size:45px}
+#finish-sparks{position:absolute;inset:0;pointer-events:none}
+#finish-sparks i{position:absolute;width:5px;height:5px;top:50%;left:50%;border-radius:50%;background:#e8aa87;opacity:0}
+#finish-sparks i:nth-child(3n){background:#a4b797;width:8px;height:3px}
+.finish-pop .finish-mark{animation:finish-burst 720ms var(--ease-snap) both}
+.finish-pop #finish-sparks i{animation:spark-out 880ms var(--delay) var(--ease-out) both}
+.finish-pop h1,.finish-pop .lead,.finish-pop .subtle,.finish-pop .finish-actions{animation:soft-enter 600ms var(--ease-out) both}
+.finish-pop h1{animation-delay:100ms}.finish-pop .lead{animation-delay:180ms}.finish-pop .subtle{animation-delay:230ms}.finish-pop .finish-actions{animation-delay:290ms}
+@keyframes head-enter{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes soft-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes deck-enter{from{opacity:0;transform:translateY(28px) scale(.92) rotate(-3deg)}to{opacity:1;transform:none}}
+@keyframes fan-left{from{opacity:0;transform:rotate(0) translateX(0)}to{opacity:1;transform:rotate(-9deg) translateX(-8px)}}
+@keyframes fan-right{from{opacity:0;transform:rotate(0) translateX(0)}to{opacity:1;transform:rotate(8deg) translateX(7px)}}
+@keyframes symbol-in{from{opacity:.3;transform:scale(.68) rotate(-35deg)}to{opacity:1;transform:none}}
+@keyframes lang-pulse{50%{transform:scale(.96)}}
+@keyframes text-swap{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes deal-in{from{opacity:.15;transform:translateY(22px) scale(.92) rotateY(-36deg)}to{opacity:1;transform:none}}
+@keyframes flip-in{from{opacity:.1;transform:rotateY(-65deg) scale(.95)}to{opacity:1;transform:none}}
+@keyframes flip-out{to{opacity:0;transform:rotateY(83deg) scale(.94) translateY(-10px)}}
+@keyframes skip-in{from{opacity:.08;transform:translateX(8px) translateY(14px) scale(.96) rotate(1deg)}to{opacity:1;transform:none}}
+@keyframes skip-out{to{opacity:0;transform:translateX(-11px) translateY(14px) rotate(-5deg) scale(.84)}}
+@keyframes shuffle-card{0%,100%{transform:none}32%{transform:translateX(5px) rotate(1deg) scale(.985)}64%{transform:translateX(-5px) rotate(-1deg) scale(.985)}}
+@keyframes shuffle-symbol{0%{transform:rotate(0)}56%{transform:rotate(190deg)}100%{transform:rotate(360deg)}}
+@keyframes dialog-in{from{opacity:0;transform:translateY(15px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes finish-burst{from{opacity:0;transform:scale(.55) rotate(-35deg)}70%{transform:scale(1.09) rotate(4deg)}to{opacity:1;transform:none}}
+@keyframes spark-out{0%{opacity:0;transform:rotate(var(--angle)) translateX(12px) scale(.5)}24%{opacity:1}100%{opacity:0;transform:rotate(var(--angle)) translateX(var(--reach)) scale(.45)}}
+@media(max-width:360px){.cover{--tilt-x:0deg!important;--tilt-y:0deg!important}}
+@media(prefers-reduced-motion:reduce){.cover-card,.cover-back,.card,.language-switch,.finish-mark{transition:none!important;animation:none!important}.cover-card{transform:none}.language-hit,.language-reveal{animation:none!important}.card-exit{display:none!important}#finish-sparks i{display:none}}
+/* A restrained idle shimmer on the cover motif; the question remains still for reading. */
+@media(prefers-reduced-motion:no-preference){.cover-top>span:last-child{animation:symbol-in 780ms 300ms var(--ease-snap) both,cover-breathe 5s 1100ms ease-in-out infinite}}
+@keyframes cover-breathe{0%,100%{opacity:1}50%{opacity:.55;transform:rotate(12deg) scale(1.05)}}
